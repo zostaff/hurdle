@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hurdle-quant"
+version = "0.1.0"
+description = "Trial ledger and Deflated Sharpe gate for AI quant agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "zostaff"}]
+dependencies = ["numpy", "rich"]
+
+[project.optional-dependencies]
+plots = ["matplotlib"]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[project.scripts]
+hurdle = "hurdle.cli:main"
+
+[project.urls]
+Repository = "https://github.com/zostaff/hurdle"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "--cov --cov-config=pyproject.toml --cov-fail-under=90"
+testpaths = ["tests"]
+
+
+[tool.coverage.run]
+include = ["*/hurdle/stats.py"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

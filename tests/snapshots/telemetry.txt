@@ -1,0 +1,44 @@
+HURDLE telemetry  best_of_144_noise.csv | T=504 bars | N=144 trials | tape dc36dae2
+Probability your backtest Sharpe beats pure luck, given how many ideas you tried.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DSR = Phi((SR - SR0)*sqrt(T-1) / sqrt(1 - g3*SR + (g4-1)/4*SR^2))
+SR0 = sqrt(V)*[(1-g)*Phi^-1(1-1/N) + g*Phi^-1(1-1/(N*e))]  g = 0.5772 (Euler-Mascheroni)
+Bailey & Lopez de Prado (2014) | PBO via CSCV (2015) | cost = 2 x turnover x half-spread x 252
+
+observed Sharpe (ann)       1.98 ####################....................  best of 144, in-sample
+SR0 luck hurdle (ann)       1.89 ###################.....................  E[max SR | N=144]
+Deflated Sharpe Ratio       0.55 ######################................|.  pass line 0.95
+PBO (CSCV, S=16)            0.57 ####################|##.................  CSCV | COOKED > 0.50
+haircut Sharpe              0.09 #.......................................  SR - SR0, floor 0
+t-stat                      2.80 ###################.....................  504 bars
+spread cost drag           3.53% ###.....................................  turnover 0.35 | 2.0 bps
+equity (in-sample)   ._.___......_______.__:___:::____::::::--=-======-====+++++***##  +80% backtest
+trial Sharpe dist    _.:___-_*#-**#:####*==:_=::...__  best 1.98 vs SR0 1.89: 144 coin flips
+
+VERDICT  COOKED  DSR 0.55 < 0.95 | PBO 0.57 > 0.50 | edge indistinguishable from luck
+ledger (not used) | N from file columns | tape dc36dae2
+Cost model excludes impact.
